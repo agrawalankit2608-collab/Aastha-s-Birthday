@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Aasthaa! 🎉</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@400;700&family=Satisfy&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #89CFF0 0%, #7B68EE 50%, #FF69B4 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            height: 100%;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        /* Screen 1 - Name Input */
+        .name-input-container {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 60px 70px;
+            border-radius: 40px;
+            box-shadow: 0 30px 90px rgba(0,0,0,0.4), 0 0 50px rgba(137, 207, 240, 0.5);
+            text-align: center;
+            animation: fadeInScale 0.8s ease-out;
+            border: 4px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            max-width: 600px;
+        }
+
+        .name-input-container::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: linear-gradient(45deg, #89CFF0, #7B68EE, #FF69B4, #89CFF0);
+            border-radius: 40px;
+            z-index: -1;
+            animation: borderRotate 3s linear infinite;
+        }
+
+        @keyframes borderRotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .name-input-container h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5em;
+            background: linear-gradient(135deg, #89CFF0, #7B68EE, #FF69B4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            animation: textGlow 2s ease-in-out infinite;
+            text-shadow: 0 5px 20px rgba(123, 104, 238, 0.3);
+        }
+
+        @keyframes textGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .name-input-container p {
+            color: #555;
+            margin-bottom: 35px;
+            font-size: 1.4em;
+            font-weight: 300;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .welcome-subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            color: #7B68EE;
+            margin: 20px 0;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+
+        .floating-emoji {
+            font-size: 3em;
+            display: inline-block;
+            animation: floatEmoji 3s ease-in-out infinite;
+            margin: 0 10px;
+        }
+
+        @keyframes floatEmoji {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        input[type="text"] {
+            padding: 18px 30px;
+            font-size: 1.3em;
+            border: 3px solid #89CFF0;
+            border-radius: 50px;
+            width: 350px;
+            max-width: 90%;
+            text-align: center;
+            outline: none;
+            transition: all 0.4s;
+            background: rgba(255,255,255,0.9);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+        }
+
+        input[type="text"]:focus {
+            border-color: #7B68EE;
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(123, 104, 238, 0.5), 0 10px 30px rgba(0,0,0,0.2);
+            background: white;
+        }
+
+        input[type="text"]::placeholder {
+            font-family: 'Dancing Script', cursive;
+            font-size: 0.9em;
+            color: #999;
+        }
+
+        button {
+            padding: 18px 50px;
+            font-size: 1.3em;
+            background: linear-gradient(135deg, #89CFF0 0%, #7B68EE 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: all 0.4s;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+        }
+
+        button:active {
+            transform: translateY(-2px);
+        }
+
+        /* Fireworks */
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: firework 1.5s ease-out infinite;
+        }
+
+        @keyframes firework {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--x), var(--y));
+                opacity: 0;
+            }
+        }
+
+        /* Screen 2 - Welcome with Fireworks */
+        .welcome-container {
+            text-align: center;
+            color: white;
+            z-index: 10;
+        }
+
+        .welcome-container h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4.5em;
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease-out;
+            text-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        .welcome-container h2 {
+            font-family: 'Pacifico', cursive;
+        }
+
+        .welcome-container p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8em;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Screen 3 - Teasing Question */
+        .question-container {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 60px;
+            border-radius: 30px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+            text-align: center;
+            animation: bounceIn 0.8s ease-out;
+            border: 3px solid #89CFF0;
+            max-width: 700px;
+        }
+
+        .question-container h2 {
+            font-family: 'Pacifico', cursive;
+            background: linear-gradient(135deg, #89CFF0, #7B68EE);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.8em;
+            margin-bottom: 30px;
+        }
+
+        .question-container p {
+            color: #666;
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .tease-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2em;
+            color: #FF69B4;
+            margin: 30px 0;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .emoji-big {
+            font-size: 4em;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Screen 4 - Teasing about Ice Cream */
+        .tease-container {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+            text-align: center;
+            animation: slideInRight 0.8s ease-out;
+            border: 3px solid #FF69B4;
+            max-width: 700px;
+        }
+
+        .tease-container h2 {
+            font-family: 'Pacifico', cursive;
+        }
+
+        .tease-container p {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .ice-cream {
+            font-size: 5em;
+            animation: swing 1s ease-in-out infinite;
+            display: inline-block;
+            margin: 20px 0;
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        /* Screen 5 - Momo Teasing */
+        .momo {
+            font-size: 5em;
+            animation: float 2s ease-in-out infinite;
+            display: inline-block;
+            margin: 20px 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Screen 6 - Chocolate Teasing */
+        .chocolate {
+            font-size: 5em;
+            animation: rotate 2s linear infinite;
+            display: inline-block;
+            margin: 20px 0;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Screen 7 - Balloons */
+        .balloon {
+            position: absolute;
+            width: 80px;
+            height: 100px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            bottom: -150px;
+            animation: floatUp 6s ease-in forwards;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 80px;
+            background: #333;
+            bottom: -80px;
+            left: 50%;
+        }
+
+        .balloon-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            z-index: 100;
+        }
+
+        .balloon-message h2 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease-out 1s backwards;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        @keyframes floatUp {
+            to {
+                bottom: 120%;
+                transform: translateX(var(--drift)) rotate(var(--rotate));
+            }
+        }
+
+        /* Screen 8 - Cake */
+        .cake-container {
+            text-align: center;
+            color: white;
+        }
+
+        .cake {
+            width: 300px;
+            height: 350px;
+            position: relative;
+            margin: 0 auto 30px;
+        }
+
+        .cake-layer {
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to right, #FF69B4, #89CFF0);
+            border-radius: 10px;
+            position: absolute;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .layer1 { bottom: 0; width: 100%; }
+        .layer2 { bottom: 90px; width: 80%; left: 10%; background: linear-gradient(to right, #89CFF0, #7B68EE); }
+        .layer3 { bottom: 180px; width: 60%; left: 20%; background: linear-gradient(to right, #7B68EE, #FF69B4); }
+
+        .candle {
+            width: 8px;
+            height: 60px;
+            background: linear-gradient(to bottom, #fff, #ffd700);
+            position: absolute;
+            top: 120px;
+            border-radius: 5px;
+            animation: candleFlicker 0.5s infinite alternate;
+        }
+
+        .flame {
+            width: 20px;
+            height: 30px;
+            background: radial-gradient(circle, #ffeb3b, #ff9800, #ff5722);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            top: -30px;
+            left: -6px;
+            animation: flameFlicker 0.3s infinite alternate;
+        }
+
+        .cut-cake .cake-layer {
+            animation: cakeCut 1s ease-out forwards;
+        }
+
+        @keyframes cakeCut {
+            to {
+                transform: translateY(100px) rotate(15deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes candleFlicker {
+            from { transform: translateY(0); }
+            to { transform: translateY(-2px); }
+        }
+
+        @keyframes flameFlicker {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        /* Screen 9 - Special Message Card with Animations */
+        .message-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(137,207,240,0.1));
+            padding: 40px 50px;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            max-width: 700px;
+            max-height: 85vh;
+            overflow-y: auto;
+            text-align: center;
+            animation: flipIn 0.8s ease-out;
+            position: relative;
+            border: 3px solid #89CFF0;
+        }
+
+        .message-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.4), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+            pointer-events: none;
+        }
+
+        .message-card h2 {
+            font-family: 'Pacifico', cursive;
+            background: linear-gradient(135deg, #89CFF0, #7B68EE, #FF69B4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5em;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .message-card p {
+            color: #333;
+            font-size: 1.2em;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .signature {
+            margin-top: 25px;
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(135deg, #7B68EE, #FF69B4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        /* Floating hearts around card */
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            animation: floatHeart 4s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-30px) rotate(10deg);
+                opacity: 1;
+            }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkleAnim 2s ease-in-out infinite;
+            box-shadow: 0 0 10px #fff, 0 0 20px #89CFF0;
+        }
+
+        @keyframes sparkleAnim {
+            0%, 100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.5);
+                opacity: 1;
+            }
+        }
+
+        /* Screen 12 - Final Birthday */
+        .final-birthday {
+            text-align: center;
+            color: white;
+            max-width: 90%;
+            margin: 0 auto;
+        }
+
+        .final-birthday h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4.5em;
+            margin-bottom: 20px;
+            animation: rainbow 3s infinite;
+            text-shadow: 0 8px 30px rgba(0,0,0,0.6);
+            line-height: 1.2;
+        }
+
+        .final-birthday p {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--color);
+            animation: confettiFall 3s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes flipIn {
+            from {
+                transform: perspective(400px) rotateY(90deg);
+                opacity: 0;
+            }
+            to {
+                transform: perspective(400px) rotateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        @keyframes rainbow {
+            0%, 100% { color: #89CFF0; }
+            33% { color: #7B68EE; }
+            66% { color: #FF69B4; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .emoji {
+            font-size: 3em;
+            display: inline-block;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                text-shadow: 0 0 10px rgba(255,255,255,0.8), 0 0 20px rgba(137,207,240,0.6), 0 0 30px rgba(255,105,180,0.4);
+            }
+            50% { 
+                text-shadow: 0 0 20px rgba(255,255,255,1), 0 0 30px rgba(137,207,240,0.8), 0 0 40px rgba(255,105,180,0.6);
+            }
+        }
+
+        /* Party popper */
+        .popper {
+            font-size: 6em;
+            animation: popperExplode 1s ease-out;
+        }
+
+        @keyframes popperExplode {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2) rotate(180deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotate(360deg);
+                opacity: 1;
+            }
+        }
+
+        /* Gift box */
+        .gift {
+            font-size: 6em;
+            animation: giftShake 0.5s ease-in-out infinite;
+        }
+
+        @keyframes giftShake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Screen 1: Name Input -->
+    <div class="screen active" id="screen1">
+        <div class="name-input-container">
+            <div style="margin-bottom: 20px;">
+                <span class="floating-emoji">🎂</span>
+                <span class="floating-emoji" style="animation-delay: 0.3s;">✨</span>
+                <span class="floating-emoji" style="animation-delay: 0.6s;">🎈</span>
+            </div>
+            <h1>Something Special Awaits!</h1>
+            <p class="welcome-subtitle">A magical journey just for you...</p>
+            <p style="font-size: 1.1em; color: #999; margin-top: 15px;">But first, let me know who's here! 💕</p>
+            <input type="text" id="nameInput" placeholder="Enter your cute name here ✨" maxlength="20">
+            <br>
+            <button onclick="checkName()">Begin the Magic! 🌟</button>
+        </div>
+    </div>
+
+    <!-- Screen 2: Welcome with Fireworks -->
+    <div class="screen" id="screen2">
+        <div class="welcome-container">
+            <h1>Hello <span id="userName"></span>! 🌟</h1>
+            <p>Ohh! So you really came! 😊</p>
+            <p style="font-size: 1.5em; margin-top: 20px;">Get ready for something super special...</p>
+            <button onclick="nextScreen(3)">Continue ✨</button>
+        </div>
+    </div>
+
+    <!-- Screen 3: Question -->
+    <div class="screen" id="screen3">
+        <div class="question-container">
+            <h2>Hey Bestie! 💕</h2>
+            <p>So... I've been thinking about you today...</p>
+            <p style="font-size: 1.3em; color: #FF69B4;">And I realized something important! 🤔</p>
+            <div class="emoji-big">🎁</div>
+            <p class="tease-text">Want to see what I prepared for you?</p>
+            <div class="button-group">
+                <button onclick="nextScreen(4)" style="background: linear-gradient(135deg, #89CFF0 0%, #7B68EE 100%);">Yes! Show me! 🥰</button>
+                <button onclick="showTease1()" style="background: linear-gradient(135deg, #FF69B4 0%, #FF6B9D 100%);">Umm... Maybe? 🤔</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tease Screen 1: Soch lo phir -->
+    <div class="screen" id="tease1">
+        <div class="question-container">
+            <h2>Areeee! 😏</h2>
+            <p class="tease-text" style="font-size: 2.5em;">Soch lo phir! 🤭</p>
+            <p style="font-size: 1.4em; color: #666;">Maine itni mehnat ki hai... 🥺</p>
+            <div style="font-size: 4em; margin: 20px 0;">😢</div>
+            <p style="font-size: 1.2em; color: #7B68EE;">Pakka nahi dekhna? Really?</p>
+            <div class="button-group">
+                <button onclick="nextScreen(4)" style="background: linear-gradient(135deg, #89CFF0 0%, #7B68EE 100%);">Okay fine! YES! 😊</button>
+                <button onclick="showTease2()" style="background: linear-gradient(135deg, #FF69B4 0%, #FF6B9D 100%);">Still thinking... 🤷‍♀️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tease Screen 2: More insisting -->
+    <div class="screen" id="tease2">
+        <div class="question-container">
+            <h2>Seriously?! 🙄</h2>
+            <p class="tease-text" style="font-size: 2.8em;">Aasthaaa! 😤</p>
+            <p style="font-size: 1.5em; color: #666;">Itna bhi kya sochna hai? 🤨</p>
+            <div style="font-size: 5em; margin: 20px 0;">🎁❓</div>
+            <p style="font-size: 1.3em; color: #FF69B4;">Come on yaar! It's your special day! 🎂</p>
+            <div class="button-group">
+                <button onclick="nextScreen(4)" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">Theek hai! Show me! 🎉</button>
+                <button onclick="showTease3()" style="background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);">Hmm... 😬</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tease Screen 3: Final push -->
+    <div class="screen" id="tease3">
+        <div class="question-container">
+            <h2>Bas bhi karo! 😂</h2>
+            <p class="tease-text" style="font-size: 3em;">Abb toh bol do YES! 🙏</p>
+            <p style="font-size: 1.5em; color: #666;">Pleeeeease! 🥺👉👈</p>
+            <div style="font-size: 5em; margin: 20px 0; animation: shake 0.5s infinite;">
+                💝
+            </div>
+            <p style="font-size: 1.4em; color: #7B68EE; font-weight: bold;">I promise it's worth it! 💕</p>
+            <p style="font-size: 1.1em; color: #999; margin-top: 10px;">(Spoiler: You're gonna love it! 😄)</p>
+            <div class="button-group">
+                <button onclick="nextScreen(4)" style="background: linear-gradient(135deg, #89CFF0 0%, #7B68EE 100%); font-size: 1.4em;">YESSSS! Let's go! 🚀</button>
+                <button onclick="forceYes()" style="background: linear-gradient(135deg, #FF69B4 0%, #FF6B9D 100%);">No more options! 😝</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 7: Ice Cream Teasing -->
+    <div class="screen" id="screen4">
+        <div class="tease-container">
+            <h2 style="color: #FF69B4; font-size: 2.5em;">Wait wait wait! 🛑</h2>
+            <p style="color: #666; font-size: 1.4em; margin: 20px 0;">Before anything else...</p>
+            <p style="color: #7B68EE; font-size: 1.6em; font-weight: bold;">I need to know something VERY important! 🍦</p>
+            <div class="ice-cream">🍦</div>
+            <p style="color: #333; font-size: 1.3em; margin: 20px 0;">How much ice cream have you had this week already? 😂</p>
+            <p style="color: #FF69B4; font-size: 1.1em; font-style: italic;">(Don't worry, I won't tell anyone! 🤫)</p>
+            <button onclick="nextScreen(5)" style="background: linear-gradient(135deg, #FF69B4 0%, #89CFF0 100%); margin-top: 20px;">Okay fine, next! 😅</button>
+        </div>
+    </div>
+
+    <!-- Screen 5: Momo Teasing -->
+    <div class="screen" id="screen5">
+        <div class="tease-container" style="border-color: #89CFF0;">
+            <h2 style="color: #89CFF0; font-size: 2.5em;">And another thing! 🥟</h2>
+            <p style="color: #666; font-size: 1.4em; margin: 20px 0;">Since we're being honest here...</p>
+            <div class="momo">🥟</div>
+            <p style="color: #7B68EE; font-size: 1.5em; font-weight: bold; margin: 20px 0;">How many momos can you eat in one sitting? 😄</p>
+            <p style="color: #333; font-size: 1.2em;">I bet it's more than you admit! 🙈</p>
+            <button onclick="nextScreen(6)" style="background: linear-gradient(135deg, #89CFF0 0%, #7B68EE 100%); margin-top: 20px;">Stop teasing me! 😂</button>
+        </div>
+    </div>
+
+    <!-- Screen 6: Chocolate Teasing -->
+    <div class="screen" id="screen6">
+        <div class="tease-container" style="border-color: #7B68EE;">
+            <h2 style="color: #7B68EE; font-size: 2.5em;">Last one, I promise! 🍫</h2>
+            <p style="color: #666; font-size: 1.4em; margin: 20px 0;">But seriously though...</p>
+            <div class="chocolate">🍫</div>
+            <p style="color: #FF69B4; font-size: 1.5em; font-weight: bold; margin: 20px 0;">Your chocolate stash... is it always empty? 😏</p>
+            <p style="color: #333; font-size: 1.2em;">I know your secret! You can never say no to chocolates! 🤭</p>
+            <button onclick="nextScreen(7)" style="background: linear-gradient(135deg, #7B68EE 0%, #FF69B4 100%); margin-top: 20px;">Okay okay, enough! 😆</button>
+        </div>
+    </div>
+
+    <!-- Screen 7: Balloons -->
+    <div class="screen" id="screen7">
+        <div class="balloon-message">
+            <h2>Alright alright! Let's celebrate now! 🎈</h2>
+            <p style="font-size: 1.5em; margin-top: 20px;">Time to decorate with balloons!</p>
+            <button onclick="nextScreen(8)">Continue 🎉</button>
+        </div>
+    </div>
+
+    <!-- Screen 8: Party Poppers -->
+    <div class="screen" id="screen8">
+        <div class="welcome-container">
+            <div class="popper">🎊</div>
+            <h2 style="font-size: 3em; margin: 30px 0;">Party Time!</h2>
+            <div style="font-size: 4em; margin: 20px 0;">
+                🎉 🎊 🎉 🎊 🎉
+            </div>
+            <p style="font-size: 1.5em;">Let's make some noise!</p>
+            <button onclick="nextScreen(9)">Next! 🎂</button>
+        </div>
+    </div>
+
+    <!-- Screen 9: Cake -->
+    <div class="screen" id="screen9">
+        <div class="cake-container">
+            <h2 style="font-size: 3em; margin-bottom: 30px;">Time to cut the cake! 🎂</h2>
+            <div class="cake" id="cakeElement">
+                <div class="cake-layer layer1"></div>
+                <div class="cake-layer layer2"></div>
+                <div class="cake-layer layer3"></div>
+                <div class="candle" style="left: 146px;">
+                    <div class="flame"></div>
+                </div>
+            </div>
+            <p style="font-size: 1.3em; margin-bottom: 20px;">Make a wish first! 🌟</p>
+            <button onclick="cutCake()">Cut the Cake! 🔪</button>
+        </div>
+    </div>
+
+    <!-- Screen 10: Gift Box Before Message -->
+    <div class="screen" id="screen10">
+        <div class="welcome-container">
+            <div class="gift">🎁</div>
+            <h2 style="font-size: 3em; margin: 30px 0;">I have something for you...</h2>
+            <p style="font-size: 1.5em;">A special message straight from my heart 💕</p>
+            <button onclick="nextScreen(11)">Open it! 💌</button>
+        </div>
+    </div>
+
+    <!-- Screen 11: Special Message Card with Animations -->
+    <div class="screen" id="screen11">
+        <div class="message-card" id="messageCard">
+            <h2>💌 A Special Message for You 💌</h2>
+            <p style="font-size: 1.5em; color: #89CFF0; font-weight: bold;">Happy Birthday Aasthaaa 🎂✨</p>
+            <p>Finding a friend like you after so long has been something truly special to me. You've become one of the closest and most precious people in my life, and I never want to lose what we share.</p>
+            <p>There's something beautifully different about you that makes you impossible to describe and even harder to replace.</p>
+            <p>Whenever life feels heavy, remember you'll always have a place with me — to talk, to cry, or just to be yourself.</p>
+            <p style="font-weight: bold; color: #FF69B4;">Wishing you the happiest birthday 💕</p>
+            <p>Stay the same wonderfully crazy and irreplaceable girl you are.</p>
+            <p class="signature">With all my love,<br>Your Close Friend,<br>Ankit 💕</p>
+            <button onclick="nextScreen(12)" style="margin-top: 25px; background: linear-gradient(135deg, #89CFF0, #FF69B4);">Continue 🎊</button>
+        </div>
+    </div>
+
+    <!-- Screen 12: Grand Finale - Happy Birthday -->
+    <div class="screen" id="screen12">
+        <div class="final-birthday">
+            <div style="margin-bottom: 20px;">
+                <div style="font-size: 4em; animation: bounce 1s ease-in-out infinite;">🎉</div>
+            </div>
+            
+            <h1 style="font-size: 4em; margin-bottom: 15px;">HAPPY BIRTHDAY</h1>
+            <h1 style="font-size: 5em; margin: 15px 0; letter-spacing: 3px;">AASTHAA!</h1>
+            
+            <div style="margin: 30px 0;">
+                <span class="emoji" style="font-size: 2.5em;">🎂</span>
+                <span class="emoji" style="font-size: 2.5em; animation-delay: 0.2s;">🎈</span>
+                <span class="emoji" style="font-size: 2.5em; animation-delay: 0.4s;">🎁</span>
+                <span class="emoji" style="font-size: 2.5em; animation-delay: 0.6s;">🎊</span>
+                <span class="emoji" style="font-size: 2.5em; animation-delay: 0.8s;">💖</span>
+            </div>
+            
+            <p style="font-size: 1.6em; margin-top: 25px; text-shadow: 0 3px 10px rgba(0,0,0,0.5); font-weight: 500;">Have the most amazing day ever! 🌟</p>
+            
+            <p style="font-size: 1.2em; margin-top: 15px; font-style: italic; opacity: 0.95;">
+                (Now go eat all the ice cream, momos, and chocolates you want! 😄)
+            </p>
+            
+            <p style="font-size: 1.1em; margin-top: 15px; opacity: 0.9;">
+                🍦 🥟 🍫
+            </p>
+            
+            <div style="margin-top: 30px; font-size: 1.4em; animation: pulse 2s ease-in-out infinite, glow 2s ease-in-out infinite; font-weight: 600;">
+                ✨ You're Amazing! ✨
+            </div>
+        </div>
+    </div>
+
+    <audio id="birthdayMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let currentScreen = 1;
+
+        function showTease1() {
+            document.getElementById('screen' + currentScreen).classList.remove('active');
+            currentScreen = 'tease1';
+            document.getElementById(currentScreen).classList.add('active');
+        }
+
+        function showTease2() {
+            document.getElementById(currentScreen).classList.remove('active');
+            currentScreen = 'tease2';
+            document.getElementById(currentScreen).classList.add('active');
+        }
+
+        function showTease3() {
+            document.getElementById(currentScreen).classList.remove('active');
+            currentScreen = 'tease3';
+            document.getElementById(currentScreen).classList.add('active');
+        }
+
+        function forceYes() {
+            alert('Haha! Caught you! Ab toh dekhna hi padega! 😂');
+            nextScreen(4);
+        }
+
+        function nextScreen(screen) {
+            if (typeof currentScreen === 'string') {
+                document.getElementById(currentScreen).classList.remove('active');
+            } else {
+                document.getElementById('screen' + currentScreen).classList.remove('active');
+            }
+            currentScreen = screen;
+            document.getElementById('screen' + currentScreen).classList.add('active');
+
+            if (screen === 2) {
+                createFireworks();
+            } else if (screen === 7) {
+                createBalloons();
+                playMusic();
+            } else if (screen === 8) {
+                createPopperEffect();
+            } else if (screen === 11) {
+                createMessageAnimations();
+                createFireworks('screen11');
+            } else if (screen === 12) {
+                createConfetti();
+            }
+        }
+
+        function checkName() {
+            const name = document.getElementById('nameInput').value.trim();
+            if (name.toLowerCase() === 'aasthaa' || name.toLowerCase() === 'aasthaaa') {
+                document.getElementById('userName').textContent = name;
+                nextScreen(2);
+            } else if (name === '') {
+                alert('Please enter your name! 💕');
+            } else {
+                alert('Hmm... that doesn\'t seem right! Try your name again! 😊');
+            }
+        }
+
+        function createFireworks(screenId = 'screen2') {
+            const colors = ['#89CFF0', '#7B68EE', '#FF69B4', '#FFB6C1', '#87CEEB'];
+            const screen = document.getElementById(screenId);
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    firework.style.left = Math.random() * 100 + '%';
+                    firework.style.top = Math.random() * 100 + '%';
+                    firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    firework.style.setProperty('--x', (Math.random() - 0.5) * 400 + 'px');
+                    firework.style.setProperty('--y', (Math.random() - 0.5) * 400 + 'px');
+                    firework.style.animationDelay = Math.random() * 0.5 + 's';
+                    screen.appendChild(firework);
+                }, i * 100);
+            }
+        }
+
+        function createBalloons() {
+            const colors = ['#89CFF0', '#7B68EE', '#FF69B4', '#FFB6C1', '#87CEEB', '#DDA0DD'];
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    const balloon = document.createElement('div');
+                    balloon.className = 'balloon';
+                    balloon.style.left = Math.random() * 90 + '%';
+                    balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    balloon.style.setProperty('--drift', (Math.random() - 0.5) * 200 + 'px');
+                    balloon.style.setProperty('--rotate', (Math.random() - 0.5) * 60 + 'deg');
+                    balloon.style.animationDelay = Math.random() * 1 + 's';
+                    document.getElementById('screen7').appendChild(balloon);
+                }, i * 200);
+            }
+        }
+
+        function createPopperEffect() {
+            const colors = ['#89CFF0', '#7B68EE', '#FF69B4', '#FFB6C1', '#87CEEB', '#FFD700'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.setProperty('--color', colors[Math.floor(Math.random() * colors.length)]);
+                    confetti.style.animationDelay = Math.random() * 1 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.getElementById('screen8').appendChild(confetti);
+                }, i * 50);
+            }
+        }
+
+        function createMessageAnimations() {
+            const card = document.getElementById('messageCard');
+            
+            // Create floating hearts
+            const heartPositions = [
+                { top: '10%', left: '5%', delay: '0s' },
+                { top: '20%', left: '90%', delay: '0.5s' },
+                { top: '50%', left: '3%', delay: '1s' },
+                { top: '60%', left: '93%', delay: '1.5s' },
+                { top: '80%', left: '8%', delay: '2s' },
+                { top: '85%', left: '88%', delay: '2.5s' }
+            ];
+
+            heartPositions.forEach(pos => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '💕';
+                heart.style.top = pos.top;
+                heart.style.left = pos.left;
+                heart.style.animationDelay = pos.delay;
+                card.appendChild(heart);
+            });
+
+            // Create sparkles
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.animationDelay = Math.random() * 2 + 's';
+                    card.appendChild(sparkle);
+                }, i * 100);
+            }
+        }
+
+        function cutCake() {
+            document.getElementById('cakeElement').classList.add('cut-cake');
+            setTimeout(() => {
+                nextScreen(10);
+            }, 1500);
+        }
+
+        function createConfetti() {
+            const colors = ['#89CFF0', '#7B68EE', '#FF69B4', '#FFB6C1', '#87CEEB', '#FFD700', '#DDA0DD'];
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.setProperty('--color', colors[Math.floor(Math.random() * colors.length)]);
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.getElementById('screen12').appendChild(confetti);
+            }
+        }
+
+        function playMusic() {
+            const music = document.getElementById('birthdayMusic');
+            music.play().catch(e => {
+                console.log('Music autoplay blocked');
+            });
+        }
+
+        // Allow Enter key on name input
+        document.getElementById('nameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkName();
+            }
+        });
+    </script>
+</body>
+</html>
